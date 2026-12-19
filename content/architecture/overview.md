@@ -40,4 +40,4 @@ A genuine original response is accepted only against that committed attempt. Acc
 
 An identical retry recovers the original authenticated event. Uncertain acknowledgment does not authorize regeneration of the item, replacement of the model, reacceptance of changed bytes, or a fabricated default learner state. Missing, incompatible, or corrupt required evidence fails closed.
 
-The [Technical White Paper](./white-paper.md) provides the full operational and mathematical contracts. The bounded implementation is not a claim of population calibration or universal curriculum coverage.
+The [Technical White Paper](./white-paper.md) provides the full operational and mathematical contracts. Normative architecture is maintained in [ThreeTwinArchitectureNext](https://github.com/thatao72/three-twin-architecture-next). The bounded implementation is not a claim of population calibration or universal curriculum coverage.
