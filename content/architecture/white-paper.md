@@ -15,9 +15,9 @@ A learner's answer is neither mathematical verification nor proof of mastery. Th
 Sections 1–3 below explain the joint learner state, assessment, and observation model. Sections 4–6 describe pedagogical decisions and the operational lifecycle. The final section distinguishes semantic contracts from bounded implementation and empirical assurance. This paper describes the current design, not historical migrations.
 
 ---
-# Part I — Mathematical and Operational Contracts
+# Part I — Mathematical Architecture
 
-The following current contracts supersede any earlier coordinate-local shorthand in the preceding explanatory sections. In particular, coordinate-indexed state or observation symbols must not be interpreted as independent, separately persistent scalar laws.
+The contracts below define the semantic and mathematical objects used throughout this paper. Coordinate-indexed views do not imply independent, separately persistent scalar laws.
 
 ## 1. Typed joint learner belief
 
@@ -62,6 +62,12 @@ Pedagogical Decision consumes LearnerState and fixed governed Teaching/statistic
 
 An AssessmentRequirement carries a normalized **joint TargetLaw** over typed TargetPoints. A point binds an immutable configured model, nonempty exact educational scope, and applicable constraints/correspondence. Educational scope, model state coordinates, and observation support are distinct. Teaching owns the Objective and comparison contract. Validity of a target law does not prove optimizer optimality. Educational Action realizes \(Q\) from legal resources without learner-specific reselection or silent reweighting. Nonassessment modalities need not use \(J\), \(A\), or assessment evidence.
 
+### Example: differentiating a composite function
+
+Suppose the target is the admitted coordinate for *executing the chain rule*. A learner's incorrect derivative alone does not identify whether the chain rule was misunderstood or an algebraic simplification failed. The Knowledge mathematical family defines the problem and valid transformations; the Teaching policy identifies the measurements the realized item can legitimately elicit. Semantic interpretation preserves what the learner wrote, Knowledge verification checks the mathematics, and Teaching evaluation emits typed measurements. The actual configured model interprets the complete result under its joint observation law and produces a posterior proposal. Only authorized LearnerTwin management may accept a replacement belief. The next PD choice then uses accepted state, rather than the proposal itself.
+
+# Part II — Operational Architecture
+
 ## 4. Operational lifecycle and first irreversible boundary
 
 Initialization is a separately authorized operation with an explicit initial law and verified nonexistence; missing or unavailable records are not proof of a fresh learner. LearnerTwin management owns learner identity, coherent snapshot, immutable StateRevision history, ordered educational history, and the opaque ManagementRevision compare identity.
@@ -83,6 +89,8 @@ The bounded local workflow uses **caller-owned transactions** to atomically coup
 Immutable authenticated events, exact identities and original bytes, ordered history, and idempotent operation handling support retry and recovery. An uncertain acknowledgment requires recovery of the exact committed event, not an assumption that no effect occurred. Runtime checks belong at actual trust, ingress, consumption, mutation, and recovery boundaries; a digest or HMAC alone proves neither authorization nor semantic correctness. Stale ManagementRevision, conflicting event bindings, missing committed Presentation, corrupt original evidence, or indeterminate required facts must fail closed.
 
 Repository changes and successful local tests do not by themselves activate a deployed release. Cutover and recovery must respect active or recovering cycles and actual data compatibility.
+
+# Part III — Assurance and Interpretation
 
 ## 7. Assurance boundary and normative references
 
