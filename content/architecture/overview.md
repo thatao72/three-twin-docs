@@ -12,6 +12,10 @@ The aim is not to claim that software can read a student's mind. It is to make p
 
 ## 1. Why three Twins?
 
+![Three governed Twins provide distinct information to active Product Capabilities: mathematical truth, teaching policy, and accepted learner belief.](./images/three-twins.svg)
+
+*Figure 1. The Twins are passive sources of governed information; Product Capabilities perform the active work. Arrows show information use, not unrestricted mutation of Twin state.*
+
 ThreeTwin has three complementary bodies of educational memory. A *Twin* is not a chatbot or an independent agent. It is a governed source of information that active software capabilities can use.
 
 | Twin | The question it answers | In our calculus example |
@@ -25,6 +29,10 @@ The distinction matters. A mathematical solution is not a teaching objective. A 
 The Twins store these different kinds of information. **Active Product Capabilities** perform the work: selecting an educational action, generating or realizing a task, interpreting an answer, verifying mathematics, measuring the response, and proposing an update to learner belief.
 
 ## 2. Follow one learning cycle
+
+![Seven-step learning cycle from pedagogical decision through committed presentation, original response, measurement, inference, and authorized LearnerTwin update.](./images/learning-cycle.svg)
+
+*Figure 2. The exact presentation is committed before delivery. The inferred learner belief is a proposal until an authorized update accepts it.*
 
 Consider the same calculus question, from choosing an activity to deciding what to do next.
 
