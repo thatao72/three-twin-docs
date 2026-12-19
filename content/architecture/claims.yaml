@@ -66,5 +66,5 @@ claims:
   - id: bounded_assurance
     layer: implementation
     statement: Bounded implementations and structural checks do not establish calibration, optimality, or production readiness.
-    authority: [authority/principles/cross_cutting_architecture.yaml]
+    authority: [authority/product/response_model_and_inference.yaml, authority/product/pedagogical_decision.yaml, authority/product/assessment.yaml]
     surfaces: [web, whitepaper]
