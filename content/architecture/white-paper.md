@@ -308,6 +308,10 @@ Part I described *what* the mathematical objects mean: the accepted learner beli
 
 ## 5. System boundary: learner, LLM services, and internal responsibility
 
+![ThreeTwin logical system boundary: learner and LLM are external](images/part-ii-system-boundary.svg)
+
+*Figure 1. Logical ownership and external trust crossings. Learner responses are potential learner evidence; external LLM outputs are candidates subject to internal validation. Arrows are conceptual, not a network topology.*
+
 **ThreeTwin is a logical architecture, not the entirety of its hosting infrastructure.** KnowledgeTwin, TeachingTwin, LearnerTwin and their authorized Capabilities are internal *responsibility boundaries*. A UI, network, database or model endpoint can be deployed in different physical arrangements without changing who owns mathematical truth, pedagogical meaning, statistical inference or accepted learner state.
 
 Two external interactions are especially important and must not be conflated:
@@ -328,6 +332,10 @@ Other external sources may provide curricula, mathematical references, policy in
 The learner's response and the LLM's output therefore have **different epistemic status**. A learner response is potential *evidence about the learner*. An LLM output is a *proposal about how to represent or process evidence*. The latter does not become a second learner observation simply because a model generated it.
 
 ## 6. One learning cycle: from accepted belief to external presentation
+
+![Learning cycle sequence with Presentation, response, and terminal commitment boundaries](images/part-ii-learning-sequence.svg)
+
+*Figure 2. Conceptual sequence of one assessment cycle. The three labeled commit boundaries are distinct; an external learner or LLM wait does not belong inside a single local transaction. The final commit is performed through authorized Workflow and LearnerTwin Management operations.*
 
 ### 6.1 Start from an authorized, coherent snapshot
 
