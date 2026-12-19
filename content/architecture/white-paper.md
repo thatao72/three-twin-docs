@@ -12,7 +12,7 @@ A learner's answer is neither mathematical verification nor proof of mastery. Th
 
 ## Reading guide
 
-The notation table first identifies the mathematical kind and space of each object. Sections 1–3 develop coordinates, measurement and joint inference; Section 4 describes decision spaces. The remaining sections explain the operational lifecycle. The final section distinguishes semantic contracts from bounded implementation and empirical assurance. This paper describes the current design, not historical migrations.
+The notation table first identifies the mathematical kind and space of each object. Sections 1–3 develop coordinates, measurement and joint inference; Section 4 describes decision spaces. Sections 5–9 explain external boundaries, execution, evidence acceptance, state commitment and recovery. The final section distinguishes semantic contracts from bounded implementation and empirical assurance. This paper describes the current design, not historical migrations.
 
 ---
 # Part I — Mathematical Architecture
@@ -302,33 +302,143 @@ and checks whether the **actual** model law, educational scope, Teaching measure
 
 Suppose the target is the admitted coordinate for *executing the chain rule*. A learner's incorrect derivative alone does not identify whether the chain rule was misunderstood or an algebraic simplification failed. The Knowledge mathematical family defines the problem and valid transformations; the Teaching policy identifies the measurements the realized item can legitimately elicit. Semantic interpretation preserves what the learner wrote, Knowledge verification checks the mathematics, and Teaching evaluation emits typed measurements. The actual configured model interprets the complete result under its joint observation law and produces a posterior proposal. Only authorized LearnerTwin management may accept a replacement belief. The next PD choice then uses accepted state, rather than the proposal itself.
 
-# Part II — Operational Architecture
+# Part II — Execution, External Boundaries, and Commitment
 
-## 5. Operational lifecycle and first irreversible boundary
+Part I described *what* the mathematical objects mean: the accepted learner belief \(b\), the educational requirement \(Q\), the assessment \(J=(M,A)\), the observation \(D\), and the proposed posterior \(\widehat b\). Part II explains *how an actual learning interaction uses those objects without confusing a computed result with an accepted fact*. Its central questions are: **What is outside ThreeTwin? What crosses the boundary? Who is responsible for each operation? When does a candidate become a committed fact?**
 
-Initialization is a separately authorized operation with an explicit initial law and verified nonexistence; missing or unavailable records are not proof of a fresh learner. LearnerTwin management owns learner identity, coherent snapshot, immutable StateRevision history, ordered educational history, and the opaque ManagementRevision compare identity.
+## 5. System boundary: learner, LLM services, and internal responsibility
 
-The workflow admits at most one active learning cycle per learner across sessions/devices, or one exclusive maintenance claim. It atomically binds the original learner snapshot, authorized active slot, fixed eligible Inventory view, and immutable configuration/dependencies. PD and EA operate before durable delivery.
+**ThreeTwin is a logical architecture, not the entirety of its hosting infrastructure.** KnowledgeTwin, TeachingTwin, LearnerTwin and their authorized Capabilities are internal *responsibility boundaries*. A UI, network, database or model endpoint can be deployed in different physical arrangements without changing who owns mathematical truth, pedagogical meaning, statistical inference or accepted learner state.
 
-**Presentation adoption is the first irreversible boundary.** Before any delivery effect, the workflow commits the exact original \(Q\), selected target, legal \(\rho\), realized mathematical object, identical policy \(A\), registered family, actual immutable Response Model, source and applicability evidence, attempt identity, and canonical learner-visible payload or immutable recoverable dependencies. Prepared, committed, served, and genuinely viewed are distinct states. Recovery must reuse the same committed item and model; no redraw, re-instantiation, target resampling, or replacement with current Inventory.
+Two external interactions are especially important and must not be conflated:
 
-## 6. Response acceptance, diagnosis, and terminal management
+1. **The learner is external.** The learner's latent state \(x\in X_I\) is not directly accessible. ThreeTwin presents an activity and receives an observable response. That response can become evidence about \(x\) only after it is accepted and interpreted under the committed assessment and configured statistical model.
+2. **The LLM service is external.** ThreeTwin may call an LLM to propose semantic interpretations or to assist authorized design/generation work. Its output is an **untrusted candidate**, not automatically mathematical truth, Teaching measurement, an admitted assessment, a valid statistical model or an authorized state change. Model nondeterminism, service updates, timeouts and retries are external-service realities; internal contracts determine which outputs may be consumed.
 
-Response acceptance authenticates genuine original answer bytes against the committed Presentation and exact learner/session/attempt. At most one original response is accepted per attempt. The accepted event is distinct from diagnosis; an identical retry retrieves the original authenticated occurrence, whereas changed bytes or binding conflict. Cancellation and acceptance are mutually exclusive.
+Other external sources may provide curricula, mathematical references, policy inputs or empirical calibration data. Their arrival does not itself admit a Knowledge coordinate, Teaching policy, calibrated Response Model or product release. UI, transport, identity providers and storage are *supporting execution infrastructure*; whether a particular component is hosted inside or outside a deployment is separate from ThreeTwin's logical authority.
 
-Diagnosis uses the original accepted response, Presentation, \(J\), \(\rho\), policy, and actual model to execute interpretation, verification, Teaching measurement, \(H\), and \(U\). A proposed posterior is not write permission. Authorized LearnerTwin management checks the coherent current snapshot, prior StateRevision, expected ManagementRevision, exact event associations, and permitted state replacement or history-only disposition. Terminal commit establishes accepted outcome, immutable revision/receipt as applicable, and slot release.
+| Boundary | Incoming or outgoing object | Internal responsibility and acceptance condition |
+| --- | --- | --- |
+| ThreeTwin → learner | Committed, learner-visible Presentation | Workflow fixes the original selected item and dependencies **before** delivery. Delivery, serving and actual viewing are not equivalent. |
+| Learner → ThreeTwin | Original response bytes \(A_{\rm raw}\) | Response Acceptance binds exact bytes to the committed learner/session/attempt/Presentation and admits at most one response for that attempt. |
+| ThreeTwin → external LLM | Authorized task-specific request | The calling Capability constrains the request and its permitted information. For response-only semantic interpretation \(S\), the LLM must **not** receive the question, \(J\), expected answer, Teaching policy or learner state. |
+| External LLM → ThreeTwin | Candidate semantic structure or other proposed artifact | The responsible internal boundary validates provenance, original-byte grounding, types, scope and applicable contracts; a valid structure alone is not proof of semantic fidelity. |
+| External reference/calibration source → ThreeTwin | Source material or empirical evidence | Governed admission, mathematical conformance, model calibration and release authorization remain separate from receiving the source. |
 
-## 7. Transactions, event custody, recovery, and trust
+The learner's response and the LLM's output therefore have **different epistemic status**. A learner response is potential *evidence about the learner*. An LLM output is a *proposal about how to represent or process evidence*. The latter does not become a second learner observation simply because a model generated it.
 
-The bounded local workflow uses **caller-owned transactions** to atomically couple applicable slot changes, authenticated event appends, response acceptance, and terminal learner management. Physical co-location alone does not establish atomicity. No universal distributed transaction or transaction across an external provider wait is implied.
+## 6. One learning cycle: from accepted belief to external presentation
 
-The current bounded EventStore uses canonical inline payload bytes and trusted SQLite custody. It does not store a per-event issuer, verifier, MAC, signature, or replacement digest. Source issuer identity is retained only when genuine external source authentication supplies it; the Presentation has its own authenticated binding. Immutable authenticated event occurrences, exact identities and original bytes, ordered history, and idempotent operation handling support retry and recovery. An uncertain acknowledgment requires recovery of the exact committed event, not an assumption that no effect occurred. Runtime checks belong at actual trust, ingress, consumption, mutation, and recovery boundaries; a digest or HMAC elsewhere in the system alone proves neither authorization nor semantic correctness. Stale ManagementRevision, conflicting event bindings, missing committed Presentation, corrupt original evidence, or indeterminate required facts must fail closed.
+### 6.1 Start from an authorized, coherent snapshot
 
-Repository changes and successful local tests do not by themselves activate a deployed release. Cutover and recovery must respect active or recovering cycles and actual data compatibility.
+An initialized LearnerTwin holds an accepted belief \(b\in\mathcal P(X_I)\). Its **LearnerState** is a thin immutable holder of that belief; learner identity, history and revision metadata belong to **LearnerTwin Management**, not to the mathematical state itself.
+
+Workflow obtains a coherent snapshot of the learner's accepted state, its immutable **StateRevision** and opaque **ManagementRevision**. The former identifies the state being used; the latter is the management compare identity against which a later change must be authorized. Initialization is separately authorized with a governed initial law and verified nonexistence; a missing or unavailable record is not proof that the learner is new.
+
+A learner may have **at most one active learning cycle across sessions/devices**, or an exclusive maintenance claim. Cycle admission atomically acquires the appropriate learner-level claim and binds the original snapshot, authorized configuration/dependencies and a fixed eligible Inventory view. This prevents concurrent interactions from silently treating different states as the same current state.
+
+### 6.2 Decide, realize, and then commit what will be presented
+
+Using the original accepted LearnerState, **PD** produces an educational requirement \(Q\). For assessment, its TargetLaw describes statistically and pedagogically desired target points; it does not itself name the final question. **EA** samples the target according to the governed law, obtains eligible registered \(J=(M,A)\) candidates from the fixed Inventory view, checks legal \(\rho\) and the actual model association \(M_\theta=\Gamma_M(\rho)\), selects a compatible candidate and realizes \(\widetilde J=(\widetilde M(\rho),A)\). EA must not independently optimize again for the learner or silently relax \(Q\).
+
+These operations are **internal computation**. They may produce ordinary transient objects; neither a selected target nor a realized candidate means that a learner has seen anything. In particular, an external LLM call used in an authorized preparatory or design path is not itself permission to replace \(Q\), \(A\), \(M_\theta\) or the chosen realization.
+
+**Presentation adoption is the first irreversible boundary.** Before a delivery effect, Workflow commits the exact original requirement, selected target, admitted \(J\), legal \(\rho\), realized problem, unchanged \(A\), actual immutable Response Model, applicable source and authorization bindings, attempt identity, and the exact learner-visible payload or immutable dependencies sufficient to recover it.
+
+The distinction is:
+
+\[
+\underbrace{Q,\ J,\ \rho,\ \widetilde J}_{\text{computed or selected}}
+\quad\xrightarrow{\text{Presentation adoption}}\quad
+\underbrace{\text{committed Presentation}}_{\text{fixed for this attempt}}
+\quad\xrightarrow{\text{external delivery}}\quad
+\text{learner}.
+\]
+
+A prepared item, committed item, served item and genuinely viewed item are not interchangeable. After adoption, retry or recovery must reuse **that same committed item and model**—not redraw a target, choose another \(J\), instantiate a new problem or consult the current Inventory as a substitute.
+
+## 7. External response, acceptance, and diagnosis
+
+### 7.1 Receiving a response is not yet accepting evidence
+
+The learner interacts with the externally presented activity and submits an original answer. The transport may duplicate, delay or lose acknowledgments. The raw incoming payload is therefore not yet an accepted \(A_{\rm raw}\).
+
+**Response Acceptance** authenticates the genuine original response bytes and their exact committed learner/session/attempt/Presentation association. At most one original response is accepted for an attempt. Repeating the *same* accepted operation recovers the original occurrence; changed bytes or incompatible binding are conflicts, not a second observation. Cancellation and response acceptance are mutually exclusive.
+
+Acceptance fixes **what was actually submitted**. It does not establish whether the response is mathematically true, what educational criterion it satisfies or how the learner belief should change.
+
+### 7.2 An external LLM may propose \(A_{\rm sem}\), but cannot decide \(V\) or \(D\)
+
+For the currently governed response-only semantic interpretation profile, \(S\) receives the **exact accepted original response bytes**, an opaque response reference and necessary authentication metadata. It must not be supplied the question, \(J\), \(M\), \(A\), an expected answer, Knowledge verification context or learner state. This prevents a model from rewriting what the learner said in light of the expected solution.
+
+The LLM may return a candidate semantic graph describing grounded units, observed mathematical surfaces, relations, qualifiers, stance and uncertainty. Internal validation checks its exact source spans, references, structure, coverage and admissible types against the original bytes. This yields an admissible \(A_{\rm sem}\) when the contract is satisfied; structural checks do **not** prove that the LLM captured the learner's meaning correctly. Unresolved interpretation must remain unresolved rather than be repaired by guessing.
+
+Next, **Knowledge-owned verification** \(\delta_1\) applies the realized mathematical requirements from \(\widetilde M(\rho)\) to the accepted semantic evidence. It produces \(V\): the original semantic graph retained by identity, exact-coordinate mathematical findings, supporting evidence, complete target coverage and explicit limitations. A finding can establish or refute a mathematical claim; missing evidence or an unsupported capability does not silently become refutation.
+
+Then **Teaching-owned evaluation** \(\delta_2=\operatorname{Eval}_A\) applies the **unchanged, precommitted** policy \(A\) to \(V\). It emits only permitted typed measurements \(D\) at authorized exact \(z\), measurement indices and value domains. Teaching does not ask the LLM to rejudge mathematical truth, inspect the raw problem anew or change the rubric after observing the answer.
+
+The internal diagnostic sequence is therefore:
+
+\[
+\begin{aligned}
+\text{accepted }A_{\rm raw}
+&\xrightarrow[\text{external candidate; internal checks}]{S} A_{\rm sem}\\
+&\xrightarrow[\widetilde M(\rho)]{\delta_1} V
+\xrightarrow[A]{\delta_2}D\\
+&\xrightarrow[M_\theta]{H}Y_D
+\xrightarrow[b]{U}\widehat b.
+\end{aligned}
+\]
+
+The actual \(M_\theta\) must be the model bound to the realized and committed assessment, not a model chosen after seeing \(D\). \(H\) evaluates the typed observation under its joint observation/state law; \(U\) computes a posterior **proposal**. Neither \(D\), \(Y_D\) nor \(\widehat b\) independently grants LearnerTwin write permission.
+
+## 8. Committing the result: mathematical update versus managed state
+
+Part I defines the mathematical transformation
+
+\[
+(b,D,M_\theta)\longmapsto Y_D\longmapsto\widehat b.
+\]
+
+Part II must distinguish it from the **managed state transition**. The posterior \(\widehat b\) is a computed candidate. **LearnerTwin Management**, under Workflow authorization, is responsible for whether a new accepted state revision is committed or an authorized history-only/other terminal disposition applies.
+
+Before terminal commitment, the operation must be bound to the correct learner and custody namespace, the original accepted response and committed Presentation, the applicable predecessor **StateRevision**, and the expected **ManagementRevision** from the coherent snapshot. An outdated management compare identity or conflicting event lineage cannot silently overwrite newer accepted state.
+
+A successful terminal commit establishes the authorized accepted outcome, the applicable immutable revision and receipt, ordered educational history, and release of the active learner claim. Thus:
+
+| Mathematical layer | Operational layer |
+| --- | --- |
+| \(b\): accepted belief used as inference input | Coherent learner snapshot with StateRevision and ManagementRevision |
+| \(D\): typed evidence from the actual assessment | Authenticated, committed response and diagnosis associations |
+| \(\widehat b\): posterior proposal | Candidate for authorized state replacement, **not** a committed revision |
+| \(U(b,Y_D)\): probability operation | LearnerTwin Management's guarded terminal state/history operation |
+
+The next PD cycle consumes the **newly accepted** LearnerState, never an uncommitted posterior. This separation protects the meaning of the mathematical model when external interaction or infrastructure execution fails.
+
+## 9. Failure, retry, custody, and assurance at the boundary
+
+The preceding boundaries explain why operational mechanisms are necessary. An external learner may submit twice; an LLM may time out or return a malformed candidate; a network acknowledgment may disappear after a successful commit; a process may crash between stages. None of these facts licenses ThreeTwin to invent evidence, redraw a committed assessment, substitute a new model or update the learner state speculatively.
+
+The required behavioral guarantees are:
+
+- **No duplicate learner observation:** response acceptance admits at most one original response for an attempt; exact retries recover the same authenticated occurrence.
+- **No change of experiment after commitment:** the committed Presentation, \(J\), \(\rho\), \(A\), actual model and learner-visible content remain fixed for recovery.
+- **No external-model authority escalation:** LLM outputs are candidate data subject to the calling Capability's contract; they cannot authorize mathematical findings, Teaching measurements or learner-state writes by themselves.
+- **No partial accepted-state transition:** the authorized terminal state/history change and applicable Workflow/event effects are committed coherently or remain uncommitted.
+- **No false success after an uncertain acknowledgment:** recovery resolves the original committed event or receipt rather than assuming that a timeout means no effect.
+- **No stale-state overwrite:** ManagementRevision comparison and original predecessor/event bindings guard terminal changes.
+
+The bounded local workflow uses **caller-owned SQLite transactions** to couple applicable slot changes, authenticated event appends, response acceptance and terminal learner management. It does **not** assume one transaction can span a waiting learner, an external LLM provider or an arbitrary distributed service. A local transaction is kept around the actual local commit, not an entire external interaction.
+
+The EventStore retains immutable original event facts and canonical inline payload bytes under trusted local custody. In the current bounded design it does not require a separate per-event issuer, verifier, MAC, signature or replacement digest. Genuine external-source authentication, exact original bytes, Presentation binding, ordered event history, guarded management and idempotent recovery establish their respective guarantees; a digest alone would establish neither semantic correctness nor write authorization.
+
+Failure to authenticate a required source, recover a committed Presentation, validate an LLM candidate, interpret a response within declared bounds, apply a supported model, or reconcile an uncertain commit must **fail closed** at the relevant boundary. The system must preserve what is already committed and refrain from manufacturing a later stage.
+
+Finally, a successful repository change or local test run is not itself a deployed release. Release activation, recovery of in-flight cycles, empirical model calibration and operational readiness require separate evidence. The contracts above describe the intended responsibilities; the current bounded implementation does not prove that every possible deployment or external provider satisfies them.
 
 # Part III — Assurance and Interpretation
 
-## 8. Assurance boundary and normative references
+## 10. Assurance boundary and normative references
 
 The current bounded finite belief and local workflow implementations do not prove general multidimensional-model calibration, optimizer fidelity, full curriculum coverage, arbitrary-domain numerical inference, or production-wide operational maturity. Semantic admission, mathematical conformance, empirical calibration, and runtime authorization are distinct.
 
