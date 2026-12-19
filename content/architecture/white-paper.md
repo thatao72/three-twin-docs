@@ -104,22 +104,74 @@ The Teaching policy \(A\) remains **identical** under realization; changing \(A\
 
 The assessment and the configured Response Model must agree on the exact coordinate support and compatible pinned measurement definitions. The model's \(D_O\) is its declared **joint observation domain**, not a synonym for \(Z_T\). A model can restrict the allowed joint patterns of measurement values without redefining Teaching's measurements.
 
-### 2.3 Interpretation, verification, measurement
+### 2.3 Assessment as a composition of functions
 
-The actual learner response moves through three distinct operations:
+For a fixed admitted \(J=(M,A)\) and legal realization \(\rho\), define the **partial, typed diagnostic operation** (the notation \(\operatorname{Diag}_{J,\rho}\) is explanatory, not a new canonical API):
 
 \[
-A_{\rm raw}\xrightarrow{\,S\,}A_{\rm sem}
-\xrightarrow{\,\delta_1(\,\cdot\,,\widetilde M)\,}V
-\xrightarrow{\,\delta_2(\,\cdot\,,A)\,}D.
+\operatorname{Diag}_{J,\rho}:
+\mathcal A_{\rm raw}^{J,\rho}\rightharpoonup\mathcal D_A,
+\qquad
+a\longmapsto
+\delta_2\!\left(\delta_1(S(a),\widetilde M(\rho)),A\right).
 \]
 
-- \(A_{\rm raw}\): the original answer as accepted against the exact presented attempt.
-- \(S\): semantic interpretation; \(A_{\rm sem}\) is what the answer expresses, not yet a correctness judgment.
-- \(\delta_1\): Knowledge-owned verification against the realized mathematical object; \(V\) records the verified mathematical meaning.
-- \(\delta_2\): Teaching-owned evaluation of \(V\) under the immutable policy \(A\); \(D\) is the complete typed diagnostic result.
+Here \(\mathcal A_{\rm raw}^{J,\rho}\) is the admissible original-response domain for the **actually presented** item, and \(\mathcal D_A\) denotes the complete typed diagnostic-result domain permitted by \(A\). The partial arrow means that malformed, unsupported, ambiguous beyond permitted bounds, or unauthorized inputs can fail rather than produce a fabricated measurement. These space names are mathematical exposition, not new persisted schemas.
 
-The precise software representations of these spaces are contract-specific. The arrows express **responsibility and composition**, not an assertion that all inputs and outputs are strings, numbers, or unqualified global functions. A valid mathematical response can be pedagogically uninformative for a particular objective; conversely, an error can be diagnostic without being a direct measurement of latent mastery.
+The component contracts can be read as
+
+\[
+\begin{aligned}
+S &: \mathcal A_{\rm raw}^{J,\rho}\rightharpoonup\mathcal A_{\rm sem},\\
+\delta_1(\,\cdot\,,\widetilde M(\rho)) &: \mathcal A_{\rm sem}\rightharpoonup\mathcal V_{J,\rho},\\
+\delta_2(\,\cdot\,,A) &: \mathcal V_{J,\rho}\rightharpoonup\mathcal D_A.
+\end{aligned}
+\]
+
+These are **typed conceptual domains**, not a claim that one universal global response or verification type exists for all mathematical subjects.
+
+### 2.4 What semantic evidence and verified evidence contain
+
+\(A_{\rm sem}=S(A_{\rm raw})\) is a structured **semantic account of what the learner actually expressed**. Rather than just a normalized answer string, it may identify mathematical expressions, claims, relations, qualifiers, conditions, steps and their references to parts of the original response. Its graph-like structure preserves the distinction between *the learner asserted \(p\)* and *\(p\) is true*. Interpretation must not invent missing work or silently convert an ambiguous expression into a mathematically preferred one.
+
+For example, if the presented task is to differentiate \(f(x)=(x^2+1)^3\), a learner may submit
+
+\[
+a:\quad f'(x)=3(x^2+1)^2.
+\]
+
+An illustrative semantic representation contains the claim “the derivative of \((x^2+1)^3\) equals \(3(x^2+1)^2\),” its expression tree, the equality relation and an anchor to the original answer. **It does not yet say** that the equality is valid, nor that the learner lacks chain-rule knowledge.
+
+Knowledge verification consumes that original semantic evidence together with the **realized mathematical requirements** from \(\widetilde M(\rho)\). It returns \(V\), a typed *VerifiedASem*: the original semantic evidence retained by identity, findings tied to exact \(z\) and original semantic targets, verified/refuted mathematical judgments with supporting evidence, and explicit coverage/limitations. Verification is not merely a Boolean correctness flag. For the example, it can refute the asserted derivative because the correct derivative is \(6x(x^2+1)^2\). A refuted mathematical claim does **not** by itself establish the learner's mental cause of error.
+
+The mathematical family \(M\) supplies fixed verification requirements and the legal \(\rho\)-dependent context; \(\rho\) may instantiate the problem but must not silently switch its declared verification requirements. The Teaching policy \(A\) does not perform mathematical verification or read the raw problem anew.
+
+### 2.5 How \(J=(M,A)\) controls the complete pipeline
+
+\(J\) has **two distinct roles** at diagnosis time. Its \(M\) component determines the realized mathematical object and the Knowledge verification obligations. Its \(A\) component fixes the educational objective, exact coordinate support, permitted measurement indices and typed value domains, criteria, evidence requirements, ambiguity rules and evaluation semantics.
+
+Teaching's evaluation is the governed operation
+
+\[
+\operatorname{Eval}_A:\mathcal V_{J,\rho}\rightharpoonup\mathcal D_A,
+\qquad V\longmapsto D.
+\]
+
+It examines the *verified* findings and coverage against the **precommitted** Teaching criteria. For the derivative example, a policy might permit a measurement about derivative correctness and a separately justified measurement about exhibited application of the inner derivative. Whether the latter can be emitted depends on the actual observable evidence and the admitted policy: **a missing factor alone does not automatically identify a particular misconception**. A criterion can be satisfied, not satisfied, unobserved or unresolved according to its governed meaning; unobserved evidence is not negative evidence.
+
+An emitted measurement has a typed exact-coordinate/index/value association, schematically \((z,t,v)\), where \(z\in Z_{KR}\), \(t\in Z_T\), and \(v\) belongs to the pinned value domain for \(t\). This tuple is **illustrative notation**, not a universal concrete \(D\) schema. A complete \(D\) must satisfy the assessment scope and the configured model's declared joint observation support before inference.
+
+The statistical model used for inference is also bound to the **actual** admitted mathematical family and realization: the Assessment-owned association \(\Gamma_M(\rho)\) returns the complete immutable \(M_\theta\). Consequently, an actual assessment has the governed chain
+
+\[
+(J,\rho,A_{\rm raw})
+\;\longrightarrow\;
+(\widetilde M(\rho),A,V,D,M_\theta)
+\;\longrightarrow\;
+H(D,M_\theta)=Y_D.
+\]
+
+This schematic arrow suppresses the intermediate semantic object and authorization checks, not their obligations. The assessment **measurement function** \(\operatorname{Diag}_{J,\rho}\) maps responses to evidence; it is **not** itself a map from latent learner truth to responses. The latter probabilistic relation is the configured Response Model's \(P_\theta\).
 
 ## 3. Statistical model: joint observation and state evolution
 
@@ -216,6 +268,35 @@ For assessment, define a typed **TargetPoint** as a joint value binding an immut
 The notation \(\mathcal T_Q\) is explanatory shorthand for the validated target space; it is not a new product object or independent authority. The law is over **whole target points**. It must not be reconstructed from independent model, scope, or constraint marginals, nor silently reweighted after seeing available inventory. Educational scope, the model's state coordinates, and its observation support are distinct sets; differences require lawful correspondence.
 
 Teaching owns the Objective and its comparison contract. A validated TargetLaw establishes a legal distribution, **not** proof that the optimizer found the best one. Educational Action (EA) takes the selected requirement and governed eligible resources and **realizes** an allowed activity. It does not perform a second learner-specific PD optimization. Nonassessment requirements need not define a TargetLaw or use an assessment pair \(J\).
+
+### 4.1 What is optimized, and how it relates to an actual assessment
+
+The current accepted belief \(b\) is the decision's information state. A candidate TargetPoint \(t\) specifies an immutable statistical model, exact educational scope and constraints/correspondence. That model supplies a prospective observation law. For a compatible model on the same state domain, its **predictive observation distribution** is
+
+\[
+p_t(B\mid b)=\int_{X_S} L_{\theta_t}(B\mid x)\,b(dx),
+\qquad B\subseteq D_{O,t}.
+\]
+
+When \(X_S\ne X_I\), the expression requires the appropriate lawful correspondence of the full joint belief. The distribution describes **possible future observations**, not an already received answer. The model's joint kernel also describes possible post-activity state evolution, so a Teaching objective may assess more than expected answer correctness.
+
+Teaching defines a governed value and comparison, abstractly
+
+\[
+v_t=\operatorname{Objective}(\mathrm{LearnerState}(b),t),
+\qquad
+\operatorname{compare}(v_t,v_u)\in\{-1,0,1\},
+\]
+
+with failure for indeterminate or incompatible comparisons. The value need not be a scalar. Depending on the explicit Teaching policy, it can express expected diagnostic discrimination, anticipated learning benefit, or another justified educational goal. **No particular information-gain or expected-score formula is universally mandated.** PD uses this Objective and an optimizer to return a legal **joint TargetLaw** over target points; its validity alone does not prove optimality.
+
+The connection to \(J\) is mediated by EA. From the selected TargetPoint, EA examines admitted \(J=(M,A)\) and legal \(\rho\), obtains their actual configured model
+
+\[
+M_\theta=\Gamma_M(\rho),
+\]
+
+and checks whether the **actual** model law, educational scope, Teaching measurement semantics, applicability and hard constraints satisfy the selected target. It selects a compatible candidate under the governed comparison/selection policy, then realizes \(\widetilde J=(\widetilde M(\rho),A)\). Thus the design goal is indeed to find an assessment whose **expected response observations under the current learner belief** serve the educational objective, but **PD optimizes target/model semantics and EA realizes a compatible \(J,\rho\)**. It is incorrect to identify \(J\) alone with a deterministic function \(X_I\to D_O\), or to claim that PD directly searches the live \(J\) inventory.
 
 ### Example: differentiating a composite function
 
