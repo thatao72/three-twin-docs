@@ -54,7 +54,7 @@ U(b,Y_d)=\widehat b,\qquad
 {\int\!\int b(dx)\,Y_d(x,du)}.
 \]
 
-Actual model applicability and any lawful correspondence or lift between \(X_S\) and \(X_I\) are explicit obligations; neither silent independence nor a second transition is authorized. Zero or unsupported evidence likelihood is not a default posterior. \(Y_d\) and \(\widehat b\) are nonpersistent ordinary intermediates.
+Actual model applicability and any lawful correspondence or lift between \(X_S\) and \(X_I\) are explicit obligations. For a local model, a frame-preserving lift is lawful only when the local conditional law depends on the full pre-state solely through the scoped coordinates, out-of-scope coordinates are physically unchanged, and joint-support closure holds; otherwise another warranted compatible lift or a full-domain kernel is needed. Unchanged physical coordinates need not have unchanged posterior marginals, because observing one coordinate can inform correlated coordinates. Neither silent independence nor a second transition is authorized. Zero or unsupported evidence likelihood is not a default posterior. \(Y_d\) and \(\widehat b\) are nonpersistent ordinary intermediates.
 
 ## 3. Pedagogical selection and realization
 
@@ -86,7 +86,7 @@ Diagnosis uses the original accepted response, Presentation, \(J\), \(\rho\), po
 
 The bounded local workflow uses **caller-owned transactions** to atomically couple applicable slot changes, authenticated event appends, response acceptance, and terminal learner management. Physical co-location alone does not establish atomicity. No universal distributed transaction or transaction across an external provider wait is implied.
 
-Immutable authenticated events, exact identities and original bytes, ordered history, and idempotent operation handling support retry and recovery. An uncertain acknowledgment requires recovery of the exact committed event, not an assumption that no effect occurred. Runtime checks belong at actual trust, ingress, consumption, mutation, and recovery boundaries; a digest or HMAC alone proves neither authorization nor semantic correctness. Stale ManagementRevision, conflicting event bindings, missing committed Presentation, corrupt original evidence, or indeterminate required facts must fail closed.
+The current bounded EventStore uses canonical inline payload bytes and trusted SQLite custody. It does not store a per-event issuer, verifier, MAC, signature, or replacement digest. Source issuer identity is retained only when genuine external source authentication supplies it; the Presentation has its own authenticated binding. Immutable authenticated event occurrences, exact identities and original bytes, ordered history, and idempotent operation handling support retry and recovery. An uncertain acknowledgment requires recovery of the exact committed event, not an assumption that no effect occurred. Runtime checks belong at actual trust, ingress, consumption, mutation, and recovery boundaries; a digest or HMAC elsewhere in the system alone proves neither authorization nor semantic correctness. Stale ManagementRevision, conflicting event bindings, missing committed Presentation, corrupt original evidence, or indeterminate required facts must fail closed.
 
 Repository changes and successful local tests do not by themselves activate a deployed release. Cutover and recovery must respect active or recovering cycles and actual data compatibility.
 
