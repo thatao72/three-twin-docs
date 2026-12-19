@@ -12,55 +12,210 @@ A learner's answer is neither mathematical verification nor proof of mastery. Th
 
 ## Reading guide
 
-Sections 1–3 below explain the joint learner state, assessment, and observation model. Sections 4–6 describe pedagogical decisions and the operational lifecycle. The final section distinguishes semantic contracts from bounded implementation and empirical assurance. This paper describes the current design, not historical migrations.
+The notation table first identifies the mathematical kind and space of each object. Sections 1–3 develop coordinates, measurement and joint inference; Section 4 describes decision spaces. The remaining sections explain the operational lifecycle. The final section distinguishes semantic contracts from bounded implementation and empirical assurance. This paper describes the current design, not historical migrations.
 
 ---
 # Part I — Mathematical Architecture
 
 The contracts below define the semantic and mathematical objects used throughout this paper. Coordinate-indexed views do not imply independent, separately persistent scalar laws.
 
-## 1. Typed joint learner belief
+## Notation and mathematical conventions
 
-Let \(X_I\) be the initialized typed measurable joint latent domain over admitted exact coordinates \(Z_{KR}\subseteq K\times R\). The latent truth is \(x\in X_I\); the accepted learner estimate is a coherent joint measure \(b\in\mathcal P(X_I)\). An immutable LearnerState holds \(b\), not identity, revisions, or history. Marginals are supported derived queries; independence and a Cartesian support are not presumed. A bounded finite implementation may use exact rational masses on explicitly admitted joint support. The general ontology does not mandate that finite representation or a universal MIRT parameterization.
+The paper distinguishes **indices**, **values**, **states**, **probability laws**, **kernels**, and **operations**. They are not interchangeable. Unless stated otherwise, a space is typed and measurable; \(\mathcal P(X)\) denotes the set of probability measures on \(X\), and a kernel \(X\to\mathcal P(Y)\) assigns a probability law on \(Y\) to each input \(x\in X\). An arrow describes a mathematical input/output contract, not permission to persist a result.
 
-Teaching's \(Z_T\) is an index space of typed measurement definitions, not a measurement value space. An admitted \(J=(M,A)\) has identical nonempty exact-coordinate support for Knowledge mathematical family \(M\) and Teaching policy \(A\). A legal \(\rho\) yields \(\widetilde J=(\widetilde M(\rho),A)\), retaining exactly the same \(A\).
+| Symbol | Kind / space | Meaning |
+| --- | --- | --- |
+| \(K\), \(R\) | Index sets | Knowledge identifiers and observable-performance Responsibility identifiers, respectively. |
+| \(Z_{KR}\subseteq K\times R\) | Admitted exact-coordinate index set | Only governed Knowledge–Responsibility pairs are valid; \(R\) is not mechanically generated from \(K\). |
+| \(Z_T\) | Teaching measurement index set | Each admitted index refers to a pinned, typed measurement definition; it is **not** itself a score/value domain. |
+| \(X_I\) | Typed measurable joint latent state space | The initialized learner's possible latent states over admitted exact coordinates. |
+| \(x\in X_I\) | Latent state | A possible underlying learner state, not directly observed or stored as fact. |
+| \(b\in\mathcal P(X_I)\) | Probability measure | The accepted coherent joint learner belief about \(x\). |
+| \(X_S\) | Typed model pre/post state space | The actual Response Model's state domain, possibly local relative to \(X_I\). |
+| \(D_O\) | Typed observation space | The configured Response Model's complete prospective observation support, including governed patterns where applicable. |
+| \(M\), \(A\), \(J=(M,A)\) | Mathematical family, Teaching policy, assessment pair | Reusable mathematical content and immutable educational measurement policy. |
+| \(\rho\), \(\widetilde M(\rho)\) | Legal realization parameter, realized item | A permitted concrete instance of the mathematical family. |
+| \(A_{\mathrm{raw}}\), \(A_{\mathrm{sem}}\), \(V\), \(D\) | Original answer, semantic representation, verification result, diagnostic measurement | Distinct successive evidence objects. \(D\) is not the latent state. |
+| \(F,\theta,M_\theta\) | Model family, legal parameters, immutable configured model | \(M_\theta=(F,\theta)\); distinct from the mathematical problem family \(M\). |
+| \(P_\theta\) | Kernel \(X_S\to\mathcal P(D_O\times X_S)\) | Joint law of observation and next latent state conditional on prior latent state. |
+| \(L_\theta\), \(T_\theta\) | Observation marginal, derived conditional transition | Both derive from \(P_\theta\); \(T_\theta\) is not a second independent evolution. |
+| \(Y_d\) | Nonnegative observation-conditioned kernel slice | Evaluated at the actual supported complete observation \(d\). |
+| \(\widehat b\) | Probability measure | Posterior **proposal**, not automatically accepted LearnerTwin memory. |
+| \(Q\) | Typed educational requirement | Learner-specific intent chosen by PD; assessment and nonassessment forms differ. |
+| TargetPoint, TargetLaw | Typed target value, probability law over joint target values | Assessment target selection prior to EA realization; not an observed learner posterior. |
 
-The original response chain is
+Subscripts carry different meanings: \(I\) denotes the initialized learner domain, \(S\) the statistical model's state domain, \(O\) the observation domain, and \(T\) Teaching's measurement indices. The letter \(M\) is overloaded in established architecture notation: \(M\) inside \(J=(M,A)\) is a **mathematical problem family**, while \(M_\theta\) is a **statistical Response Model**. The subscript \(\theta\) is essential when distinguishing them.
+
+## 1. Educational coordinates and the learner-state space
+
+### 1.1 Indices are not measurements or mastery values
+
+An exact educational coordinate is \(z=(k,r)\in Z_{KR}\), with \(k\in K\) identifying Knowledge and \(r\in R\) identifying a governed observable-performance Responsibility. Admission of a pair says that this particular Knowledge–Responsibility association is meaningful. It does **not** assert that a learner can perform it, nor that a single response establishes mastery.
+
+For each initialized coordinate, a state representation supplies a typed latent value domain. The joint state space \(X_I\) is the set of **admissible combined states** equipped with its measurable structure. The architecture does not assert
 
 \[
-S(A_{\rm raw})=A_{\rm sem},\quad
-\delta_1(A_{\rm sem},\widetilde M)=V,\quad
-\delta_2(V,A)=D.
+X_I=\prod_{z\in Z_{KR}}X_z.
 \]
 
-Semantic interpretation, Knowledge verification, and Teaching assessment are separate responsibilities. The complete typed \(D\) is evidence, not an accepted learner state.
+Such a product can describe an ambient coordinate representation, but actual joint support may exclude combinations, and some coordinates may be vector-valued or non-discrete. A finite profile can enumerate explicitly admitted joint tuples; that is one implementation, not the general ontology.
 
-## 2. Joint observation/state model and posterior
+### 1.2 The learner is represented by a law, not a point estimate
 
-A ResponseModelFamily is \(F=(\mathrm{ModelDomain},\Theta_{\rm legal},P)\), with immutable instance \(M_\theta=(F,\theta)\). The model declares a common typed pre/post latent domain \(X_S\) and separate observation domain \(D_O\). Its normalized law is
+A hypothetical latent truth is \(x\in X_I\). LearnerTwin instead holds an accepted coherent probability measure
 
 \[
-P_\theta(dd,dx'\mid x):X_S\longrightarrow\mathcal P(D_O\times X_S).
+b\in\mathcal P(X_I),\qquad b(X_I)=1.
 \]
 
-The observation marginal is \(L_\theta(dd\mid x)=P_\theta(dd,X_S\mid x)\). A conditional transition \(T_\theta(dx'\mid x,d)\) is **derived** where the marginal is positive, and is not applied independently. The joint law need not factorize; singular and deterministic transitions are allowed.
-
-For actual complete measurement \(D=d\), \(H(D,M_\theta)\) evaluates the nonnegative unnormalized joint-kernel slice \(Y_d\) under the declared observation measure. Coherent update is
+For a supported coordinate projection \(\pi_C:X_I\to X_C\), where \(C\) is an ordered set of admitted exact coordinates, the joint marginal is the pushforward
 
 \[
-U(b,Y_d)=\widehat b,\qquad
-\widehat b(dx')=
-\frac{\int b(dx)\,Y_d(x,dx')}
-{\int\!\int b(dx)\,Y_d(x,du)}.
+b_C=(\pi_C)_\#b,\qquad b_C(B)=b\bigl(\pi_C^{-1}(B)\bigr).
 \]
 
-Actual model applicability and any lawful correspondence or lift between \(X_S\) and \(X_I\) are explicit obligations. For a local model, a frame-preserving lift is lawful only when the local conditional law depends on the full pre-state solely through the scoped coordinates, out-of-scope coordinates are physically unchanged, and joint-support closure holds; otherwise another warranted compatible lift or a full-domain kernel is needed. Unchanged physical coordinates need not have unchanged posterior marginals, because observing one coordinate can inform correlated coordinates. Neither silent independence nor a second transition is authorized. Zero or unsupported evidence likelihood is not a default posterior. \(Y_d\) and \(\widehat b\) are nonpersistent ordinary intermediates.
+This formula explains what a marginal **means**; it does not promise that every arbitrary projection is executable. The representation declares which marginal queries it supports. A pair of one-coordinate marginals generally does not determine \(b\): correlations and joint-support restrictions matter.
 
-## 3. Pedagogical selection and realization
+A **LearnerState** is an immutable holder of one such Belief. Learner identity, revision identifiers, custody, and educational history belong to LearnerTwin management, not to the mathematical state \(x\) or the belief \(b\). An accepted belief is a conditional estimate, not certified latent truth.
 
-Pedagogical Decision consumes LearnerState and fixed governed Teaching/statistical dependencies and returns an AssessmentRequirement or NonAssessmentRequirement. Both are educational requirements \(Q\) with intent, modality, hard constraints, provenance, and optional guidance.
+## 2. Assessment as a typed measurement pipeline
 
-An AssessmentRequirement carries a normalized **joint TargetLaw** over typed TargetPoints. A point binds an immutable configured model, nonempty exact educational scope, and applicable constraints/correspondence. Educational scope, model state coordinates, and observation support are distinct. Teaching owns the Objective and comparison contract. Validity of a target law does not prove optimizer optimality. Educational Action realizes \(Q\) from legal resources without learner-specific reselection or silent reweighting. Nonassessment modalities need not use \(J\), \(A\), or assessment evidence.
+### 2.1 From mathematical family to actual task
+
+A reusable assessment is the immutable learner-independent pair
+
+\[
+J=(M,A).
+\]
+
+Here \(M\) defines a mathematical problem family and \(A\) defines its Teaching-owned assessment policy. Their exact admitted coordinate supports are the **same nonempty set**. The policy is a functionally meaningful specification of which evidence can be measured and how; it is not a learner-specific score.
+
+A legal realization parameter \(\rho\) selects a concrete mathematical item \(\widetilde M(\rho)\). The realized assessment is
+
+\[
+\widetilde J=(\widetilde M(\rho),A).
+\]
+
+The Teaching policy \(A\) remains **identical** under realization; changing \(A\) would change the admitted assessment meaning, not merely its presentation.
+
+### 2.2 Teaching indices and measured values
+
+\(Z_T\) indexes typed Teaching measurement definitions. For each applicable index \(t\in Z_T\), its pinned definition specifies what may be measured and the permitted value type or domain. Consequently, a diagnostic result is not simply a vector of real-valued scores indexed by \(Z_T\). It is a **complete typed bundle** conforming to the applicable assessment scope, including governed absence or unresolved cases where declared.
+
+The assessment and the configured Response Model must agree on the exact coordinate support and compatible pinned measurement definitions. The model's \(D_O\) is its declared **joint observation domain**, not a synonym for \(Z_T\). A model can restrict the allowed joint patterns of measurement values without redefining Teaching's measurements.
+
+### 2.3 Interpretation, verification, measurement
+
+The actual learner response moves through three distinct operations:
+
+\[
+A_{\rm raw}\xrightarrow{\,S\,}A_{\rm sem}
+\xrightarrow{\,\delta_1(\,\cdot\,,\widetilde M)\,}V
+\xrightarrow{\,\delta_2(\,\cdot\,,A)\,}D.
+\]
+
+- \(A_{\rm raw}\): the original answer as accepted against the exact presented attempt.
+- \(S\): semantic interpretation; \(A_{\rm sem}\) is what the answer expresses, not yet a correctness judgment.
+- \(\delta_1\): Knowledge-owned verification against the realized mathematical object; \(V\) records the verified mathematical meaning.
+- \(\delta_2\): Teaching-owned evaluation of \(V\) under the immutable policy \(A\); \(D\) is the complete typed diagnostic result.
+
+The precise software representations of these spaces are contract-specific. The arrows express **responsibility and composition**, not an assertion that all inputs and outputs are strings, numbers, or unqualified global functions. A valid mathematical response can be pedagogically uninformative for a particular objective; conversely, an error can be diagnostic without being a direct measurement of latent mastery.
+
+## 3. Statistical model: joint observation and state evolution
+
+### 3.1 Model family, parameter, and domains
+
+A statistical ResponseModelFamily is
+
+\[
+F=(\mathrm{ModelDomain},\Theta_{\rm legal},P),\qquad
+M_\theta=(F,\theta),\quad\theta\in\Theta_{\rm legal}.
+\]
+
+\(\mathrm{ModelDomain}\) declares a common typed pre/post state space \(X_S\), a **separate** typed observation space \(D_O\), applicable exact educational support, and relevant owner-defined conditions. \(\theta\) contains legal law-defining parameters. The actual configured \(M_\theta\) is immutable; its legal construction alone does not prove calibration or applicability to a given learner and task.
+
+The core object is a normalized joint Markov kernel
+
+\[
+P_\theta:\ X_S\longrightarrow\mathcal P(D_O\times X_S),
+\qquad
+x\longmapsto P_\theta(\,\cdot\,\mid x).
+\]
+
+For each pre-state \(x\), \(P_\theta\) assigns a probability law to the **pair** \((d,x')\): an observation \(d\in D_O\) and a post-state \(x'\in X_S\). In measure notation,
+
+\[
+P_\theta(B\times C\mid x)
+=\Pr_\theta(D\in B,\ X'\in C\mid X=x)
+\]
+
+for measurable \(B\subseteq D_O\) and \(C\subseteq X_S\). This is a statement about the configured model's law, not an assertion that \(X\), \(D\), or \(X'\) are directly observed.
+
+### 3.2 Marginal observation law and conditional transition
+
+The observation marginal is
+
+\[
+L_\theta(B\mid x)=P_\theta(B\times X_S\mid x).
+\]
+
+Where a conditional law is well-defined, \(T_\theta(C\mid x,d)\) describes post-state behavior conditional on the observed \(d\). It is **derived from** the same joint law \(P_\theta\). There is no additional independently applied transition. The general kernel need not factorize into independent coordinates, and the architecture permits singular or deterministic transitions. Writing a conditional probability does not require a universal density.
+
+### 3.3 Evaluating the actual evidence
+
+The diagnostic result \(D=d\) must be the **original complete** typed measurement supported by the actual model's \(D_O\). The observation evaluator
+
+\[
+H(d,M_\theta)\longrightarrow Y_d
+\]
+
+takes that actual result and configured model and returns a nonnegative observation-conditioned kernel slice \(Y_d(x,dx')\), interpreted relative to the model's declared observation reference measure. For a discrete observation domain, it may be understood as the joint probability mass associated with the particular observation \(d\); continuous or mixed domains require the corresponding declared measure/disintegration semantics. The general contract does not require a density with respect to a universal post-state measure.
+
+Given a belief \(b\) **on the same applicable state space**, inference combines prior mass and the evaluated slice. Define the evidence normalizer
+
+\[
+c_d=\int_{X_S} b(dx)\,Y_d(x,X_S).
+\]
+
+When the observation is supported and \(0<c_d<\infty\), the posterior proposal is
+
+\[
+\widehat b(C)=U(b,Y_d)(C)
+=\frac{\displaystyle\int_{X_S}b(dx)\,Y_d(x,C)}
+{\displaystyle c_d},
+\qquad C\subseteq X_S\ \text{measurable}.
+\]
+
+Thus \(U\) is a **belief-update operation**, not a grader and not a persistence operation. Zero, unsupported, or indeterminate evidence does not license an invented posterior. The evaluated \(Y_d\) and proposed \(\widehat b\) are ordinary nonpersistent intermediates.
+
+### 3.4 Local models and the initialized joint domain
+
+The accepted learner belief is generally on \(X_I\), while a configured model may operate on a smaller \(X_S\). Therefore the preceding update formula cannot simply be applied to \(b\in\mathcal P(X_I)\) when \(X_S\ne X_I\). A lawful correspondence or **lift** is required before updating the initialized joint belief.
+
+For one permitted frame-preserving local lift, the model's conditional law must depend on the full pre-state only through the scoped coordinates; out-of-scope latent coordinates remain **physically unchanged**; and the resulting joint states must stay in admissible support. If these conditions fail, another justified compatible lift or a full-domain model is needed. A local marginal posterior cannot be silently pasted into the full state under an independence assumption.
+
+Importantly, an out-of-scope coordinate that does not physically change can still have a **changed posterior marginal**. If the prior jointly relates two topics, observing performance on one can provide information about the other. This is precisely why the belief is joint.
+
+## 4. Pedagogical Decision and Educational Action: spaces of choices
+
+Pedagogical Decision (PD) is a learner-specific selection capability. In its governed composition it receives the original accepted LearnerState and fixed authorized Teaching/statistical dependencies and returns a typed requirement:
+
+\[
+\mathrm{PD}(\mathrm{LearnerState})\ \longrightarrow\
+Q\in\{\mathrm{AssessmentRequirement},\mathrm{NonAssessmentRequirement}\}.
+\]
+
+This signature names two **requirement variants**, not a numerical two-element set. Both carry educational intent, modality, hard constraints, provenance, and permitted optional guidance. The PD output is a choice of **educational requirement**, not the actual realized question or an updated belief.
+
+For assessment, define a typed **TargetPoint** as a joint value binding an immutable configured Response Model, a nonempty exact educational scope, point-specific hard constraints, and any required governed correspondence. Let \(\mathcal T_Q\) denote the set of admissible such joint target values under the fixed search-space and policy context. The **TargetLaw** is
+
+\[
+\mu_Q\in\mathcal P(\mathcal T_Q).
+\]
+
+The notation \(\mathcal T_Q\) is explanatory shorthand for the validated target space; it is not a new product object or independent authority. The law is over **whole target points**. It must not be reconstructed from independent model, scope, or constraint marginals, nor silently reweighted after seeing available inventory. Educational scope, the model's state coordinates, and its observation support are distinct sets; differences require lawful correspondence.
+
+Teaching owns the Objective and its comparison contract. A validated TargetLaw establishes a legal distribution, **not** proof that the optimizer found the best one. Educational Action (EA) takes the selected requirement and governed eligible resources and **realizes** an allowed activity. It does not perform a second learner-specific PD optimization. Nonassessment requirements need not define a TargetLaw or use an assessment pair \(J\).
 
 ### Example: differentiating a composite function
 
@@ -68,7 +223,7 @@ Suppose the target is the admitted coordinate for *executing the chain rule*. A 
 
 # Part II — Operational Architecture
 
-## 4. Operational lifecycle and first irreversible boundary
+## 5. Operational lifecycle and first irreversible boundary
 
 Initialization is a separately authorized operation with an explicit initial law and verified nonexistence; missing or unavailable records are not proof of a fresh learner. LearnerTwin management owns learner identity, coherent snapshot, immutable StateRevision history, ordered educational history, and the opaque ManagementRevision compare identity.
 
@@ -76,13 +231,13 @@ The workflow admits at most one active learning cycle per learner across session
 
 **Presentation adoption is the first irreversible boundary.** Before any delivery effect, the workflow commits the exact original \(Q\), selected target, legal \(\rho\), realized mathematical object, identical policy \(A\), registered family, actual immutable Response Model, source and applicability evidence, attempt identity, and canonical learner-visible payload or immutable recoverable dependencies. Prepared, committed, served, and genuinely viewed are distinct states. Recovery must reuse the same committed item and model; no redraw, re-instantiation, target resampling, or replacement with current Inventory.
 
-## 5. Response acceptance, diagnosis, and terminal management
+## 6. Response acceptance, diagnosis, and terminal management
 
 Response acceptance authenticates genuine original answer bytes against the committed Presentation and exact learner/session/attempt. At most one original response is accepted per attempt. The accepted event is distinct from diagnosis; an identical retry retrieves the original authenticated occurrence, whereas changed bytes or binding conflict. Cancellation and acceptance are mutually exclusive.
 
 Diagnosis uses the original accepted response, Presentation, \(J\), \(\rho\), policy, and actual model to execute interpretation, verification, Teaching measurement, \(H\), and \(U\). A proposed posterior is not write permission. Authorized LearnerTwin management checks the coherent current snapshot, prior StateRevision, expected ManagementRevision, exact event associations, and permitted state replacement or history-only disposition. Terminal commit establishes accepted outcome, immutable revision/receipt as applicable, and slot release.
 
-## 6. Transactions, event custody, recovery, and trust
+## 7. Transactions, event custody, recovery, and trust
 
 The bounded local workflow uses **caller-owned transactions** to atomically couple applicable slot changes, authenticated event appends, response acceptance, and terminal learner management. Physical co-location alone does not establish atomicity. No universal distributed transaction or transaction across an external provider wait is implied.
 
@@ -92,7 +247,7 @@ Repository changes and successful local tests do not by themselves activate a de
 
 # Part III — Assurance and Interpretation
 
-## 7. Assurance boundary and normative references
+## 8. Assurance boundary and normative references
 
 The current bounded finite belief and local workflow implementations do not prove general multidimensional-model calibration, optimizer fidelity, full curriculum coverage, arbitrary-domain numerical inference, or production-wide operational maturity. Semantic admission, mathematical conformance, empirical calibration, and runtime authorization are distinct.
 
